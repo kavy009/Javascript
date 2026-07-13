@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Table</title>
+</head>
+<body>
+
+    <h2>Dynamic Table</h2>
+    <button id="addRowBtn">Add Row</button>
+
+    <table id="myTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Country</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be added here -->
+        </tbody>
+    </table>
+
+    <script>
+        const tableBody = document.querySelector('#myTable tbody');
+        const addBtn = document.querySelector('#addRowBtn');
+
+        function addRow(name = '', age = '', country = '') {
+            const row = document.createElement('tr');
+
+            // Name cell
+            const nameCell = document.createElement('td');
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.value = name;
+            nameInput.name="txName";
+            nameCell.appendChild(nameInput);
+            row.appendChild(nameCell);
+
+            // Age cell
+            const ageCell = document.createElement('td');
+            const ageInput = document.createElement('input');
+            ageInput.type = 'number';
+            ageInput.value = age;
+            ageCell.appendChild(ageInput);
+            row.appendChild(ageCell);
+
+            // Country cell
+            const countryCell = document.createElement('td');
+            const countryInput = document.createElement('input');
+            countryInput.type = 'text';
+            countryInput.value = country;
+            countryCell.appendChild(countryInput);
+            row.appendChild(countryCell);
+
+            // Action cell with Delete button
+            const actionCell = document.createElement('td');
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Delete';
+            deleteBtn.onclick = function () {
+                tableBody.removeChild(row);
+            };
+            actionCell.appendChild(deleteBtn);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+
+            //Validate
+            addBtn.onclick = function() {
+                const check = validateField(name, age, country);
+                if(check==false) {
+                    alert("Cannot be empty");
+                } else {
+                    addBtn.addEventListener('click', () => addRow());
+                }
+            }
+        };
+
+        // Add first row initially
+        addRow();
+
+        // Add new row when button clicked
+        
+
+        function validateField(name, age, country) {
+            // alert("Cannot be empty");
+            // var test=document.getElementsByName('txtName').value;
+            // alert(test);
+            if(document.getElementsByName('txtName').value=="") {
+                console.log("inside if");
+                return false;
+            } else {
+                console.log("inside else");
+                return true;
+            }
+        };
+    </script>
+</body>
+</html>

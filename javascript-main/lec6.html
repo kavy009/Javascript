@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="d1">h1</div>
+    <div id="d2">h2</div>
+    <button id="btn" onclick="removeBtn()">Remove All</button>
+    <button id="apnd" onclick="appendBtn()">Append</button>
+    <button id="apnd" onclick="removeElement()">Remove</button>
+
+    <!-- <p id="p">This is para</p> -->
+
+    <div class="p1">div1</div>
+    <div class="p1">div2</div>
+    <div class="p1">div3</div>
+
+    <script>
+        let a = document.getElementById('d2');
+        a.remove();
+
+
+        const p = document.querySelectorAll('.p1');
+        p.forEach(p=>remove());
+
+        function removeBtn() {
+            // const p = document.getElementById('btn');
+            // p.remove();
+            const p = document.querySelectorAll('.p1');
+            p.forEach(p=>p.remove());
+            // p.remove();
+
+        }
+        function appendBtn() {
+            const para = document.createElement('p')
+            para.className = 'p1';
+            para.textContent = "This is para"
+            document.body.append(para)
+        }
+
+        function removeElement() {
+            const para = document.querySelector('.p1');
+            if(para) {
+                para.remove();
+            }
+        }
+    </script>
+</body>
+</html>

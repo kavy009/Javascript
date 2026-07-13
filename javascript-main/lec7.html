@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="ul"></ul>
+
+    <script>
+        const product = [
+        {
+            id: 101,
+            name: "First",
+            quantity: 1000,
+            price: 1000
+        },
+        //2nd set
+        {
+            id: 102,
+            name: "Second",
+            quantity: 100,
+            price: 100
+        }
+    ]
+    product.forEach(e => {
+        const li = document.createElement("li");
+        li.textContent = `${e.name} has quantity ${e.quantity}`;
+        const ele = document.getElementById('ul');
+        ele.appendChild(li)
+    });
+        
+    </script>
+</body>
+</html>

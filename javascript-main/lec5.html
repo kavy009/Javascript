@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Replace Submit Button</title>
+  <script>
+    function checkName() {
+      const submitBtn = document.myform.sbm;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = "Submitted";
+
+      submitBtn.parentNode.replaceChild(paragraph, submitBtn);
+
+      return false; // Prevent form submission
+    }
+  </script>
+</head>
+<body>
+  <form name="myform">
+    <input type="text" name="txt">
+    <input type="submit" name="sbm" value="Submit" onclick="return checkName()">
+  </form>
+</body>
+</html>
